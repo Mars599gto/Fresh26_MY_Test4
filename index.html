@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NXT Fresh 人才培育計畫｜海外班（馬來西亞吉隆坡實戰工作坊）— 溫世仁文教基金會</title>
   <meta name="description" content="溫世仁文教基金會誠摯邀請 2020–2026 年 NXT Fresh 台灣班結訓學員挑戰海外班，赴馬來西亞吉隆坡進行為期 9 天 8 夜全英語企業實戰工作坊，與港、星、馬青年跨文化協作。" />
   <meta property="og:title" content="NXT Fresh 人才培育計畫｜海外班（馬來西亞吉隆坡實戰工作坊）" />
@@ -51,11 +51,13 @@
       background-color: var(--bg-primary);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
     }
 
     body {
       overflow-x: clip;
       background-color: var(--bg-primary);
+      width: 100%;
     }
 
     :focus-visible {
@@ -76,6 +78,7 @@
     button {
       font-family: inherit;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .tabular-nums {
@@ -87,6 +90,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Responsive Container (Desktop 48px / Tablet 32px / Mobile 20px) */
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -126,7 +130,7 @@
       position: sticky;
       top: 0;
       height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
@@ -138,7 +142,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .brand {
@@ -149,6 +153,7 @@
       font-size: 1.125rem;
       letter-spacing: -0.02em;
       color: var(--text-primary);
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -169,7 +174,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
     }
 
@@ -180,6 +185,7 @@
       color: var(--text-secondary);
       padding: 8px 0;
       transition: color 0.2s ease;
+      white-space: nowrap;
     }
 
     .nav-link:hover,
@@ -212,8 +218,9 @@
       gap: 8px;
       font-weight: 700;
       font-size: 0.9375rem;
-      line-height: 1;
-      padding: 15px 24px;
+      line-height: 1.2;
+      min-height: 48px;
+      padding: 13px 24px;
       border-radius: 4px;
       border: 1.5px solid transparent;
       transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -221,7 +228,8 @@
     }
 
     .btn-sm {
-      padding: 11px 18px;
+      min-height: 40px;
+      padding: 9px 18px;
       font-size: 0.875rem;
     }
 
@@ -270,14 +278,15 @@
 
     .hamburger-btn {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 1.5px solid var(--border-strong);
       border-radius: 4px;
       background: var(--bg-primary);
       align-items: center;
       justify-content: center;
       color: var(--text-primary);
+      flex-shrink: 0;
     }
 
     @media (max-width: 1023px) {
@@ -299,20 +308,24 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 20px 32px;
+      padding: 16px 20px calc(28px + env(safe-area-inset-bottom));
       transform: translateX(100%);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      visibility: hidden;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.32s;
+      overflow-y: auto;
     }
 
     .mobile-drawer.open {
       transform: translateX(0);
+      visibility: visible;
     }
 
     .mobile-drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
+      min-height: 56px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -320,21 +333,20 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 24px;
+      margin-top: 16px;
     }
 
     .mobile-drawer-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 0;
-      font-size: 1.25rem;
+      padding: 18px 0;
+      font-size: 1.1875rem;
       font-weight: 700;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Section General */
+    /* Section Vertical Rhythm (Desktop 112px / Tablet 88px / Mobile 64px) */
     section {
       scroll-margin-top: 88px;
       padding-top: 112px;
@@ -381,7 +393,7 @@
     }
 
     h1 {
-      font-size: clamp(2.25rem, 5vw, 4.125rem);
+      font-size: clamp(2.125rem, 5vw, 4.125rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -390,7 +402,7 @@
     }
 
     h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-size: clamp(1.625rem, 3.5vw, 2.75rem);
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.015em;
@@ -399,7 +411,7 @@
     }
 
     h3 {
-      font-size: 1.375rem;
+      font-size: clamp(1.2rem, 2vw, 1.375rem);
       font-weight: 700;
       line-height: 1.35;
       color: var(--text-primary);
@@ -413,7 +425,13 @@
       word-break: keep-all;
     }
 
-    /* Section 01: Hero + Key Metrics Dock */
+    @media (max-width: 767px) {
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Section 01: Hero + Key Metrics Dock (12-col Desktop / 8-col Tablet / 4-col Mobile) */
     .hero-section {
       position: relative;
       padding-top: 72px;
@@ -451,10 +469,11 @@
     }
 
     .hero-deadline-note {
-      margin-top: 16px;
+      margin-top: 18px;
       font-size: 0.875rem;
       color: var(--text-secondary);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
@@ -506,16 +525,20 @@
     }
 
     @media (max-width: 1023px) {
+      .hero-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 28px;
+      }
       .hero-content {
-        grid-column: span 12;
+        grid-column: span 8;
       }
       .hero-visual {
-        grid-column: span 12;
+        grid-column: span 8;
         min-height: 360px;
-        margin-top: 16px;
+        margin-top: 12px;
       }
       .hero-yellow-block {
-        right: 10%;
+        right: 12%;
         width: 260px;
         height: 340px;
       }
@@ -531,10 +554,16 @@
 
     @media (max-width: 767px) {
       .hero-section {
-        padding-top: 40px;
+        padding-top: 36px;
       }
       .hero-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
         padding-bottom: 48px;
+      }
+      .hero-content,
+      .hero-visual {
+        grid-column: span 4;
       }
       .hero-yellow-block {
         display: none;
@@ -597,7 +626,7 @@
     }
 
     .metric-value {
-      font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+      font-size: clamp(1.625rem, 2.8vw, 2.375rem);
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.2;
@@ -610,7 +639,7 @@
       color: var(--text-on-accent);
       padding: 2px 10px;
       border-radius: 4px;
-      font-size: 1.5rem;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
     }
 
     .metric-label {
@@ -637,13 +666,16 @@
 
     @media (max-width: 767px) {
       .metric-item {
-        padding: 24px 16px;
+        padding: 22px 14px;
       }
       .metric-item:nth-child(odd) {
         padding-left: 0;
       }
       .metric-item:nth-child(even) {
         padding-right: 0;
+      }
+      .metric-label {
+        font-size: 0.85rem;
       }
     }
 
@@ -662,6 +694,13 @@
       font-size: 1rem;
     }
 
+    @media (max-width: 767px) {
+      .section-header {
+        margin-bottom: 32px;
+        gap: 16px;
+      }
+    }
+
     /* Section 02: Alumni Testimonials */
     .filter-pills {
       display: flex;
@@ -670,8 +709,26 @@
       margin-bottom: 36px;
     }
 
+    @media (max-width: 767px) {
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 24px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-pill {
+        flex-shrink: 0;
+      }
+    }
+
     .filter-pill {
-      padding: 9px 18px;
+      padding: 10px 18px;
+      min-height: 40px;
       border-radius: 4px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-surface);
@@ -760,6 +817,9 @@
       .testimonials-grid {
         grid-template-columns: 1fr;
       }
+      .testimonial-card {
+        padding: 22px 20px;
+      }
     }
 
     .testimonial-top {
@@ -790,12 +850,14 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .alumni-id-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .alumni-num {
@@ -846,7 +908,7 @@
       align-self: flex-start;
       background: none;
       border: none;
-      padding: 6px 0;
+      padding: 8px 0;
       font-size: 0.875rem;
       font-weight: 700;
       color: var(--text-primary);
@@ -871,6 +933,7 @@
     @media (max-width: 1023px) {
       .objectives-grid {
         grid-template-columns: 1fr;
+        margin-bottom: 48px;
       }
     }
 
@@ -882,6 +945,12 @@
       padding: 32px;
       transition: border-color 0.2s ease, transform 0.2s ease;
       overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+      .objective-card {
+        padding: 24px 20px;
+      }
     }
 
     .objective-card::after {
@@ -995,6 +1064,13 @@
       .curriculum-tabs {
         grid-template-columns: 1fr;
       }
+      .curriculum-tab-btn {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .curriculum-tab-btn.active {
+        border-bottom: 4px solid var(--primary-accent);
+      }
       .curriculum-panel {
         padding: 24px 20px;
       }
@@ -1011,6 +1087,7 @@
     @media (max-width: 1023px) {
       .foundation-grid {
         grid-template-columns: 1fr;
+        gap: 24px;
       }
     }
 
@@ -1019,6 +1096,12 @@
       border-radius: 4px;
       padding: 28px;
       background-color: var(--bg-surface);
+    }
+
+    @media (max-width: 767px) {
+      .stage-box {
+        padding: 20px;
+      }
     }
 
     .stage-badge {
@@ -1042,9 +1125,10 @@
 
     .schedule-list li {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       padding: 10px 14px;
       background-color: var(--bg-primary);
       border: 1px solid var(--border-subtle);
@@ -1063,6 +1147,7 @@
     @media (max-width: 1023px) {
       .overseas-layout {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
     }
 
@@ -1081,15 +1166,23 @@
       align-items: baseline;
     }
 
+    @media (max-width: 480px) {
+      .day-row {
+        grid-template-columns: 74px 1fr;
+        gap: 12px;
+      }
+    }
+
     .day-code {
       font-weight: 700;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       color: var(--text-primary);
       background-color: var(--bg-surface);
-      padding: 3px 8px;
+      padding: 4px 6px;
       border-radius: 4px;
       text-align: center;
       border: 1px solid var(--border-subtle);
+      white-space: nowrap;
     }
 
     .day-code.highlight {
@@ -1117,6 +1210,12 @@
       padding: 24px;
     }
 
+    @media (max-width: 767px) {
+      .gallery-panel {
+        padding: 18px 16px;
+      }
+    }
+
     .gallery-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -1126,7 +1225,8 @@
     }
 
     .gallery-tab {
-      padding: 6px 12px;
+      padding: 8px 12px;
+      min-height: 36px;
       font-size: 0.8125rem;
       font-weight: 700;
       border: 1px solid var(--border-subtle);
@@ -1145,6 +1245,15 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-thumb.wide {
+        grid-column: span 1;
+      }
     }
 
     .gallery-thumb {
@@ -1179,7 +1288,7 @@
       right: 0;
       bottom: 0;
       padding: 8px 10px;
-      background: rgba(51, 51, 51, 0.86);
+      background: rgba(51, 51, 51, 0.88);
       color: #FFFFFF;
       font-size: 0.75rem;
       font-weight: 600;
@@ -1236,7 +1345,7 @@
     .eligibility-box {
       margin-top: 28px;
       padding: 24px;
-      background-color: rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.38);
       border: 1.5px solid var(--text-on-accent);
       border-radius: 4px;
     }
@@ -1268,7 +1377,7 @@
 
     .timeline-step {
       display: grid;
-      grid-template-columns: 128px 1fr;
+      grid-template-columns: 132px 1fr;
       gap: 16px;
       padding: 14px 16px;
       background-color: var(--bg-primary);
@@ -1281,18 +1390,22 @@
     @media (max-width: 480px) {
       .timeline-step {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 8px;
+      }
+      .step-date {
+        justify-self: start;
       }
     }
 
     .step-date {
       font-weight: 700;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       background-color: var(--text-primary);
       color: var(--primary-accent);
       padding: 4px 10px;
       border-radius: 4px;
       text-align: center;
+      white-space: nowrap;
     }
 
     .step-info strong {
@@ -1313,8 +1426,10 @@
 
     .criteria-group-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--text-primary);
       margin-bottom: 18px;
@@ -1344,6 +1459,7 @@
       font-weight: 800;
       font-size: 1rem;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .criteria-bar-bg {
@@ -1381,6 +1497,7 @@
     @media (max-width: 1023px) {
       .matrix-grid {
         grid-template-columns: 1fr;
+        margin-bottom: 56px;
       }
     }
 
@@ -1389,6 +1506,12 @@
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
       padding: 36px;
+    }
+
+    @media (max-width: 767px) {
+      .matrix-card {
+        padding: 24px 20px;
+      }
     }
 
     .matrix-card.accent-top {
@@ -1417,8 +1540,8 @@
     }
 
     .check-badge {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 4px;
       background-color: var(--primary-accent);
       color: var(--text-on-accent);
@@ -1460,6 +1583,12 @@
       padding: 0 24px;
     }
 
+    @media (max-width: 767px) {
+      .faq-item {
+        padding: 0 16px;
+      }
+    }
+
     .faq-question {
       width: 100%;
       background: none;
@@ -1473,6 +1602,13 @@
       font-size: 1.0625rem;
       font-weight: 700;
       color: var(--text-primary);
+    }
+
+    @media (max-width: 767px) {
+      .faq-question {
+        font-size: 1rem;
+        padding: 18px 0;
+      }
     }
 
     .faq-icon {
@@ -1554,6 +1690,13 @@
       padding-bottom: 96px;
     }
 
+    @media (max-width: 767px) {
+      .final-cta {
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+    }
+
     .final-cta-inner {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -1564,6 +1707,7 @@
     @media (max-width: 1023px) {
       .final-cta-inner {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
     }
 
@@ -1585,6 +1729,7 @@
 
     .step-check-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
       font-size: 0.95rem;
@@ -1609,6 +1754,16 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    @media (max-width: 767px) {
+      .cta-action-box {
+        padding: 24px 20px;
+      }
+      .cta-action-box .btn {
+        white-space: normal;
+        text-align: center;
+      }
     }
 
     .copy-feedback {
@@ -1652,7 +1807,8 @@
     @media (max-width: 767px) {
       .footer-grid {
         grid-template-columns: 1fr;
-        padding-bottom: 56px;
+        gap: 28px;
+        padding-bottom: 64px;
       }
     }
 
@@ -1687,6 +1843,7 @@
         bottom: 0;
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-top: 1px solid var(--border-subtle);
         padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
         display: flex;
@@ -1706,7 +1863,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(51, 51, 51, 0.72);
+      background: rgba(51, 51, 51, 0.74);
       backdrop-filter: blur(4px);
       z-index: 1200;
       display: none;
@@ -1733,7 +1890,8 @@
 
     @media (max-width: 767px) {
       .modal-dialog {
-        padding: 24px 20px;
+        padding: 22px 18px;
+        max-height: 85vh;
       }
     }
 
@@ -1749,6 +1907,7 @@
       display: grid;
       place-items: center;
       font-weight: 800;
+      z-index: 5;
     }
 
     .modal-story-img {
@@ -1847,7 +2006,7 @@
         <li><a href="#faq" class="mobile-drawer-link"><span>05 補助與FAQ</span><span>→</span></a></li>
       </ul>
     </div>
-    <div>
+    <div style="margin-top: 24px;">
       <a href="https://forms.cloud.microsoft/r/MS4SK4g2XN" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
         前往線上報名表（03/21 截止）
       </a>
@@ -2227,17 +2386,17 @@
                 <p style="font-size:0.8125rem; margin-top:12px;">* 實際行程將以行前會議通知為準。</p>
               </div>
 
-              <!-- Retrospective Photo Gallery -->
+              <!-- Retrospective Photo Gallery (All 17 activity photos accessible) -->
               <div class="gallery-panel">
                 <span class="mono" style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);">RETROSPECTIVE GALLERY｜歷屆活動紀實參考</span>
                 <h3 style="font-size:1.125rem; margin-top:4px;">直擊吉隆坡實戰與文化現場</h3>
                 <div class="gallery-tabs">
-                  <button type="button" class="gallery-tab active" data-gallery="teamwork">團隊建立與破冰挑戰</button>
-                  <button type="button" class="gallery-tab" data-gallery="company">標竿企業參訪</button>
-                  <button type="button" class="gallery-tab" data-gallery="culture">吉隆坡文化探索</button>
+                  <button type="button" class="gallery-tab active" data-gallery="teamwork">團隊建立與破冰 (08)</button>
+                  <button type="button" class="gallery-tab" data-gallery="company">企業參訪與講授 (03)</button>
+                  <button type="button" class="gallery-tab" data-gallery="culture">吉隆坡文化探索 (06)</button>
                 </div>
 
-                <!-- Teamwork Gallery -->
+                <!-- Teamwork Gallery (8 photos) -->
                 <div class="gallery-grid" id="gallery-teamwork">
                   <div class="gallery-thumb wide" data-lightbox="./assets/teamwork-03.jpg" data-caption="吉隆坡現代天際線下的新聞紙高塔穩定度實測">
                     <img src="./assets/teamwork-03.jpg" alt="學員於落地窗前測試新聞紙高塔穩定度" loading="lazy" />
@@ -2251,17 +2410,29 @@
                     <img src="./assets/teamwork-06.jpg" alt="跨國學員於承重橋梁作品前合影" loading="lazy" />
                     <div class="gallery-caption">承重橋梁團隊成果</div>
                   </div>
+                  <div class="gallery-thumb" data-lightbox="./assets/teamwork-01.jpg" data-caption="台馬學員近距離圍繞桌邊共同捲製與固定結構細節">
+                    <img src="./assets/teamwork-01.jpg" alt="台馬學員共同捲製新聞紙結構特寫" loading="lazy" />
+                    <div class="gallery-caption">跨國協作細節</div>
+                  </div>
+                  <div class="gallery-thumb" data-lightbox="./assets/teamwork-04.jpg" data-caption="俯拍視角紀錄學員以竹籤、紅線構建幾何力學節點">
+                    <img src="./assets/teamwork-04.jpg" alt="俯拍竹籤紅線幾何力學結構" loading="lazy" />
+                    <div class="gallery-caption">幾何力學結構設計</div>
+                  </div>
+                  <div class="gallery-thumb" data-lightbox="./assets/teamwork-05.jpg" data-caption="任務開始前的團隊材料盤點與系統性資源配置">
+                    <img src="./assets/teamwork-05.jpg" alt="任務挑戰材料整齊分類盤點" loading="lazy" />
+                    <div class="gallery-caption">系統化資源盤點</div>
+                  </div>
                   <div class="gallery-thumb" data-lightbox="./assets/workshop-02.jpg" data-caption="圓桌全英語工作坊深度對話與講師引導">
                     <img src="./assets/workshop-02.jpg" alt="講師與學員圓桌討論" loading="lazy" />
                     <div class="gallery-caption">圓桌深度對談</div>
                   </div>
-                  <div class="gallery-thumb" data-lightbox="./assets/workshop-03.jpg" data-caption="台馬青年與基金會講師跨文化交流大合影">
+                  <div class="gallery-thumb wide" data-lightbox="./assets/workshop-03.jpg" data-caption="台馬青年與基金會講師跨文化交流大合影">
                     <img src="./assets/workshop-03.jpg" alt="跨文化學員與講師合影" style="object-position: center 75%;" loading="lazy" />
-                    <div class="gallery-caption">跨文化夥伴合影</div>
+                    <div class="gallery-caption">跨文化夥伴交流大合影</div>
                   </div>
                 </div>
 
-                <!-- Company Gallery -->
+                <!-- Company Gallery (3 photos) -->
                 <div class="gallery-grid" id="gallery-company" style="display:none;">
                   <div class="gallery-thumb wide" data-lightbox="./assets/company-01.jpg" data-caption="參訪馬來西亞郵政（POS Malaysia），見證傳統郵政的永續與數位轉型">
                     <img src="./assets/company-01.jpg" alt="學員於 POS Malaysia 復古郵筒前合影" loading="lazy" />
@@ -2277,7 +2448,7 @@
                   </div>
                 </div>
 
-                <!-- Culture Gallery -->
+                <!-- Culture Gallery (6 photos) -->
                 <div class="gallery-grid" id="gallery-culture" style="display:none;">
                   <div class="gallery-thumb" data-lightbox="./assets/kl-twin-towers.jpg" data-caption="吉隆坡現代地標國油雙子星塔（Petronas Twin Towers）">
                     <img src="./assets/kl-twin-towers.jpg" alt="吉隆坡雙子星塔建築仰角" loading="lazy" />
@@ -2287,13 +2458,21 @@
                     <img src="./assets/culture-01.jpg" alt="台灣學員於皇家雪蘭莪巨型錫杯前合影" loading="lazy" />
                     <div class="gallery-caption">皇家雪蘭莪錫蠟館</div>
                   </div>
+                  <div class="gallery-thumb" data-lightbox="./assets/culture-02.jpg" data-caption="台灣學員於錫罐打造之雙子星塔藝術裝置前合影">
+                    <img src="./assets/culture-02.jpg" alt="台灣學員於錫罐雙子星塔裝置前合影" loading="lazy" />
+                    <div class="gallery-caption">錫罐雙子星塔工藝展</div>
+                  </div>
                   <div class="gallery-thumb" data-lightbox="./assets/culture-04.jpg" data-caption="走訪吉隆坡知名文化地標黑風洞（Batu Caves）">
                     <img src="./assets/culture-04.jpg" alt="黑風洞金色神像與彩虹階梯" loading="lazy" />
                     <div class="gallery-caption">黑風洞文化地標</div>
                   </div>
                   <div class="gallery-thumb" data-lightbox="./assets/culture-03.jpg" data-caption="品嚐馬來西亞道地沙嗲、烤魚與特色南洋料理">
                     <img src="./assets/culture-03.jpg" alt="馬來西亞在地美食圓桌餐敘" loading="lazy" />
-                    <div class="gallery-caption">在地南洋美食體驗</div>
+                    <div class="gallery-caption">在地南洋沙嗲與烤魚</div>
+                  </div>
+                  <div class="gallery-thumb" data-lightbox="./assets/culture-05.jpg" data-caption="體驗吉隆坡傳統砂煲肉骨茶道地飲食文化">
+                    <img src="./assets/culture-05.jpg" alt="吉隆坡傳統砂煲肉骨茶餐敘" loading="lazy" />
+                    <div class="gallery-caption">傳統砂煲肉骨茶體驗</div>
                   </div>
                 </div>
               </div>
@@ -2874,22 +3053,15 @@
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       readingProgress.style.width = `${progress}%`;
 
-      // Subtle Parallax for SVG Ring
       if (heroSvgRing && scrollTop < 900) {
         heroSvgRing.style.transform = `translateY(${scrollTop * 0.04}px) rotate(${scrollTop * 0.03}deg)`;
       }
 
-      // Mobile Sticky CTA visibility
       if (heroSection && mobileStickyCta) {
         const heroBottom = heroSection.offsetTop + heroSection.offsetHeight - 120;
-        if (scrollTop > heroBottom) {
-          mobileStickyCta.classList.add('visible');
-        } else {
-          mobileStickyCta.classList.remove('visible');
-        }
+        mobileStickyCta.classList.toggle('visible', scrollTop > heroBottom);
       }
 
-      // Scroll-Spy
       let currentId = '';
       sections.forEach(sec => {
         const top = sec.offsetTop - 140;
